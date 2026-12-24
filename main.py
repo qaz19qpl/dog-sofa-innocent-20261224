@@ -15,6 +15,12 @@ def main():
     if not os.path.isfile(source) or os.path.getsize(source) == 0:
         raise FileNotFoundError(f"missing or empty source image: {source}")
 
+    source_size = os.path.getsize(source)
+    if source_size > 1048576:
+        raise ValueError(
+            f"source image exceeds 1 MiB limit: {source_size} bytes > 1048576 bytes"
+        )
+
     os.makedirs(output_dir, exist_ok=True)
     shutil.copyfile(source, destination)
 
